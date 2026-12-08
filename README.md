@@ -2,7 +2,7 @@
 
 # 안녕하세요, 정우진입니다 👋
 
-**Linux 서버를 직접 구축·운영하고, 장애가 나면 로그로 원인을 추적해 해결한 뒤 기록으로 남기는<br>시스템·인프라 엔지니어**를 지향합니다.
+**Linux 서버를 직접 구축·운영하고 장애가 나면 로그로 원인을 추적해 해결한 뒤 기록으로 남기는<br>시스템·인프라 엔지니어**를 지향합니다.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-Notion-000000?style=flat-square&logo=notion&logoColor=white)](https://app.notion.com/p/3e4df36169b181d197fad3a8ecd0bc81)
 [![Q-KET](https://img.shields.io/badge/Q--KET-Team_Repo-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/qKet)
@@ -18,7 +18,7 @@
 - 🎓 청주대학교 디지털보안학과 졸업 (학점 4.35/4.5)
 - 📜 리눅스마스터 1급 · 네트워크관리사 2급
 - ☁️ 멋쟁이사자처럼 AWS 기반 DevOps 엔지니어 교육 (2026.03 – 2026.09)
-- 🖥 가상 망분리 기업망에서 Linux 기반 SIEM을 구축했고, AWS에서는 SQS·Lambda 알림 모듈과 IAM 권한을 다뤘습니다
+- 🖥 가상 망분리 기업망에서 Linux 기반 SIEM을 구축했고 AWS에서는 SQS·Lambda 알림 모듈과 IAM 권한을 다뤘습니다
 - 🔍 문제를 "증상 → 가설 → 검증"으로 쪼개 원인을 끝까지 찾는 방식으로 일합니다
 
 ---
@@ -53,7 +53,7 @@
 
 **내가 한 일**
 
-- **SIEM 구축** — Rocky Linux 8.10에 Elasticsearch·Kibana 8.17(바이너리 수동 설치)과 Logstash 8.18을 구성하고, JVM 힙·커널 파라미터(`vm.max_map_count`)·파일 디스크립터 설정
+- **SIEM 구축** — Rocky Linux 8.10에 Elasticsearch·Kibana 8.17(바이너리 수동 설치)과 Logstash 8.18을 구성하고 JVM 힙·커널 파라미터(`vm.max_map_count`)·파일 디스크립터 설정
 - **통신 암호화** — Elasticsearch HTTP·노드 간 통신에 TLS 적용, Kibana에 CA 인증서를 등록해 서버 인증서 검증
 - **로그 수집** — nginx 접근 로그는 rsyslog, Linux SSH·sudo·메일 로그는 Filebeat, Windows 이벤트는 Winlogbeat로 Logstash에 모으고 Grok으로 파싱
 - **탐지·시각화** — 웹쉘 탐지 룰 4종 작성 (의심 파라미터 / POST + 실행 확장자 / GET 명령 실행 / 의심 User-Agent), Kibana nginx 대시보드 구성
@@ -74,7 +74,7 @@
 
 - GNS3·VMware·pfSense로 3개 구간을 나누고 구간별 방화벽 정책 적용
 - 격리된 VMnet 간 통신 불가 → pfSense를 중앙 라우터로 두어 구간 라우팅 구성
-- Host-only 환경의 외부 접속 불가 → NAT 어댑터 추가 후 `route-metric`으로 경로를 조정하고, 작업 뒤 다시 격리
+- Host-only 환경의 외부 접속 불가 → NAT 어댑터 추가 후 `route-metric`으로 경로를 조정하고 작업 뒤 다시 격리
 - 웹쉘·이터널블루(MS17-010)·메일 피싱 시나리오 3종을 재현하고 Kibana에서 관련 로그 확인 (이터널블루·메일 피싱은 사이버 킬체인 7단계로 정리)
 
 ---
@@ -87,7 +87,7 @@
 
 - **알림** — 팀원 1명과 알림을 메시지별로 나눠 개발, 회원가입 이메일 인증과 예매 확정·취소 알림의 SQS 발행을 구현
 - **구조 통합** — 알림별로 나뉜 구성을 범용 SQS·Lambda Terraform 모듈로 합쳐 Terraform 코드를 순 119줄 줄임(+123 / −242). Lambda 하나가 메시지 종류(`type`)로 템플릿을 고르도록 확장하고, `type`이 없는 기존 메시지도 처리
-- **네트워크·EKS·ECR** — 팀 설계에 참여하고, 설정은 팀원 1명과 함께 진행
+- **네트워크·EKS·ECR** — 팀 설계에 참여하고 설정은 팀원 1명과 함께 진행
 - **애플리케이션** — 이메일 인증 화면, 공연 화면 SSR 캐싱, 관리자 보고서·검색 기능
 - **문서** — EKS·Auto Scaling 구성도, ERD 등 아키텍처 산출물 정리
 
@@ -106,7 +106,7 @@
 
 - **증상** — EKS를 만든 팀원이 아닌 사용자로 `kubectl`에 접근하면 권한 오류
 - **원인** — 클러스터에 다른 팀원의 접근 사용자가 등록되지 않음
-- **해결** — EKS Access Entry로 접근 권한을 등록해 해결하고, 같은 문제로 막힌 팀원들에게 방법을 공유
+- **해결** — EKS Access Entry로 접근 권한을 등록해 해결하고 같은 문제로 막힌 팀원들에게 방법을 공유
 
 </details>
 
